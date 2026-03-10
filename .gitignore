@@ -46,3 +46,4 @@ app.*.map.json
 
 # Local runtime secrets for Flutter --dart-define-from-file
 config/dart_define.local.json
+android/java_pid20908.hprof
