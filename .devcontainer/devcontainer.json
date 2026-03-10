@@ -1,0 +1,29 @@
+{
+  "name": "uptime-repo (Flutter)",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": ".."
+  },
+  "mounts": [
+    "source=/home/suprox/.android,target=/root/.android,type=bind",
+    "source=/var/run/docker.sock,target=/var/run/docker.sock,type=bind"
+  ],
+  "remoteEnv": {
+    "UPTIME_RELEASE_STORE_FILE": "/root/.android/debug.keystore",
+    "UPTIME_RELEASE_STORE_PASSWORD": "android",
+    "UPTIME_RELEASE_KEY_ALIAS": "androiddebugkey",
+    "UPTIME_RELEASE_KEY_PASSWORD": "android"
+  },
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "Dart-Code.flutter",
+        "Dart-Code.dart-code",
+        "ms-azuretools.vscode-docker"
+      ]
+    }
+  },
+  "postCreateCommand": "flutter pub get",
+  "postStartCommand": "adb devices || true"
+}
